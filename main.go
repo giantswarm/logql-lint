@@ -122,7 +122,7 @@ that all aggregation operations preserve the specified mandatory labels.`,
 	if err != nil {
 		os.Exit(ExitError)
 	}
-	
+
 	os.Exit(ExitSuccess)
 }
 
@@ -338,7 +338,7 @@ func printResults(errors []ValidationError, totalFiles int) {
 	// Print errors grouped by file
 	redBold := color.New(color.FgRed, color.Bold)
 	yellow := color.New(color.FgYellow, color.Bold)
-	
+
 	for file, errs := range fileErrors {
 		red.Print("✗ ")
 		fmt.Println(file)
