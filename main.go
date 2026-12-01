@@ -172,9 +172,9 @@ func runValidation(cmd *cobra.Command, args []string) error {
 }
 
 // ValidateFile validates a single rule file
-func (v *Validator) ValidateFile(filepath string) error {
+func (v *Validator) ValidateFile(filePath string) error {
 	// Read file
-	data, err := os.ReadFile(filepath)
+	data, err := os.ReadFile(filepath.Clean(filePath))
 	if err != nil {
 		return fmt.Errorf("failed to read file: %w", err)
 	}
@@ -190,7 +190,7 @@ func (v *Validator) ValidateFile(filepath string) error {
 				if ruleName == "" {
 					ruleName = r.Record
 				}
-				v.validateRule(filepath, group.Name, ruleName, r.Expr.String())
+				v.validateRule(filePath, group.Name, ruleName, r.Expr.String())
 			}
 		}
 		return nil
@@ -213,7 +213,7 @@ func (v *Validator) ValidateFile(filepath string) error {
 			if ruleName == "" {
 				ruleName = r.Record
 			}
-			v.validateRule(filepath, group.Name, ruleName, r.Expr)
+			v.validateRule(filePath, group.Name, ruleName, r.Expr)
 		}
 	}
 
@@ -321,8 +321,8 @@ func printResults(errors []ValidationError, totalFiles int) {
 
 	if len(errors) == 0 {
 		green := color.New(color.FgGreen)
-		green.Println("✓ All checks passed!")
-		green.Println("✓ All aggregations preserve mandatory labels")
+		_, _ = green.Println("✓ All checks passed!")
+		_, _ = green.Println("✓ All aggregations preserve mandatory labels")
 		return
 	}
 
@@ -333,21 +333,21 @@ func printResults(errors []ValidationError, totalFiles int) {
 	}
 
 	red := color.New(color.FgRed)
-	red.Printf("✗ Found %d error(s) in %d file(s)\n\n", len(errors), len(fileErrors))
+	_, _ = red.Printf("✗ Found %d error(s) in %d file(s)\n\n", len(errors), len(fileErrors))
 
 	// Print errors grouped by file
 	redBold := color.New(color.FgRed, color.Bold)
 	yellow := color.New(color.FgYellow, color.Bold)
 
 	for file, errs := range fileErrors {
-		red.Print("✗ ")
+		_, _ = red.Print("✗ ")
 		fmt.Println(file)
 		for _, err := range errs {
 			fmt.Printf("  Group: %s\n", err.Group)
 			fmt.Printf("  Rule: %s\n", err.Rule)
-			yellow.Print("  Aggregation: ")
+			_, _ = yellow.Print("  Aggregation: ")
 			fmt.Println(err.Aggregation)
-			redBold.Print("  Error: ")
+			_, _ = redBold.Print("  Error: ")
 			fmt.Println(err.Message)
 			fmt.Println()
 		}
